@@ -33,21 +33,11 @@ export async function onRequest({ request, env }) {
     });
 
   } catch (e) {
-    const timeout = e.name === "TimeoutError";
-
     return Response.json(
-      {
-        error: timeout
-          ? "Flight API timeout"
-          : "Upstream flight data unavailable"
-      },
-      {
-        status: timeout ? 504 : 502
-      }
+      { error: "Upstream flight data unavailable" },
+      { status: 502 }
     );
   }
 }
 
-  }
-}
 
