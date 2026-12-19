@@ -1,22 +1,13 @@
 
-const API_URL =
-  "https://api.adsb.lol/v2/point/41.27487/28.73214/80";
+const API_URL = "https://api.adsb.lol/v2/point/41.27487/28.73214/80";
 
 export async function onRequest() {
   const controller = new AbortController();
-
-  const timeout = setTimeout(
-    () => controller.abort(),
-    20000
-  );
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
     const response = await fetch(API_URL, {
-      method: "GET",
-      headers: {
-        "Accept": "application/json",
-        "User-Agent": "NuruZiyaSuitesFlightDisplay/1.0"
-      },
+      headers: { Accept: "application/json" },
       signal: controller.signal
     });
 
@@ -24,25 +15,20 @@ export async function onRequest() {
       return Response.json({
         success: false,
         error: "AIRCRAFT_SOURCE_ERROR",
-        status: response.status,
-        message: "ADS-B data provider unavailable."
-      }, {
-        status: 502,
-        headers: {
-          "Cache-Control": "no-store"
-        }
-      });
+        status: response.status
+      }, { status: 502 });
     }
 
     const data = await response.json();
 
-    if (!Array.isArray(data.ac)) {
-      throw new Error("Invalid aircraft data");
-    }
-
-    return Response.json(data, {
+    return Response.json({
+      success: true,
+      airport: "IST",
+      updated: new Date().toISOString(),
+      total: Array.isArray(data.ac) ? data.ac.length : 0,
+      ac: Array.isArray(data.ac) ? data.ac : []
+    }, {
       headers: {
-        "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "public, max-age=20"
       }
     });
@@ -52,18 +38,14 @@ export async function onRequest() {
       success: false,
       error: "FLIGHT_DATA_ERROR",
       message: error.name === "AbortError"
-        ? "Aircraft data request timed out."
+        ? "Connection timeout"
         : error.message
-    }, {
-      status: 502,
-      headers: {
-        "Cache-Control": "no-store"
-      }
-    });
+    }, { status: 502 });
 
   } finally {
     clearTimeout(timeout);
   }
 }
+
 
 
