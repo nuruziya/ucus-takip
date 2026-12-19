@@ -1,6 +1,4 @@
 
-const TOKEN_URL =
-  "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token";
 
 const API_URL = "https://opensky-network.org/api/states/all";
 
@@ -9,43 +7,7 @@ const AIRPORT = {
   lon: 28.73214
 };
 
-const RADIUS = 80;
-
-let cachedToken = null;
-let tokenExpiresAt = 0;
-
-async function getToken(env) {
-  if (
-    cachedToken &&
-    Date.now() < tokenExpiresAt
-  ) {
-    return cachedToken;
-  }
-
-  const response = await fetch(TOKEN_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded"
-    },
-    body: new URLSearchParams({
-      grant_type: "client_credentials",
-      client_id: env.OPENSKY_CLIENT_ID,
-      client_secret: env.OPENSKY_CLIENT_SECRET
-    })
-  });
-
-  if (!response.ok) {
-    throw new Error("OpenSky authentication failed: " + response.status);
-  }
-
-  const data = await response.json();
-
-  cachedToken = data.access_token;
-  tokenExpiresAt =
-    Date.now() + ((data.expires_in || 1800) - 60) * 1000;
-
-  return cachedToken;
-}
+const RADIUS_KM = 80;
 
 function distanceKm(lat1, lon1, lat2, lon2) {
   const rad = Math.PI / 180;
@@ -88,40 +50,22 @@ function angleDifference(a, b) {
   return Math.abs(((a - b + 540) % 360) - 180);
 }
 
-export async function onRequest({ env }) {
+export async function onRequest() {
   try {
-    if (
-      !env.OPENSKY_CLIENT_ID ||
-      !env.OPENSKY_CLIENT_SECRET
-    ) {
-      return Response.json({
-        success: false,
-        error: "MISSING_OPENSKY_SECRETS"
-      }, { status: 500 });
-    }
-
-    const token = await getToken(env);
-
-    const box = {
-      lamin: AIRPORT.lat - 0.65,
-      lomin: AIRPORT.lon - 0.85,
-      lamax: AIRPORT.lat + 0.65,
-      lomax: AIRPORT.lon + 0.85
-    };
-
     const params = new URLSearchParams({
-      lamin: box.lamin,
-      lomin: box.lomin,
-      lamax: box.lamax,
-      lomax: box.lomax
+      lamin: "40.9",
+      lomin: "27.9",
+      lamax: "41.7",
+      lomax: "29.5"
     });
 
     const response = await fetch(
       API_URL + "?" + params.toString(),
       {
         headers: {
-          Authorization: "Bearer " + token
-        }
+          Accept: "application/json"
+        },
+        signal: AbortSignal.timeout(15000)
       }
     );
 
@@ -149,7 +93,7 @@ export async function onRequest({ env }) {
         a[1] &&
         a[5] != null &&
         a[6] != null &&
-        !a[8] &&
+        a[8] === false &&
         a[10] != null
       )
       .map(a => {
@@ -172,18 +116,12 @@ export async function onRequest({ env }) {
 
         const track = a[10];
 
-        const difference = angleDifference(
-          track,
-          bearing
-        );
-
-        const approaching = difference > 90;
+        const approaching =
+          angleDifference(track, bearing) > 90;
 
         return {
           callsign: a[1].trim(),
           country: a[2],
-          latitude: lat,
-          longitude: lon,
           altitude: a[7] == null
             ? null
             : Math.round(a[7] * 3.28084),
@@ -194,11 +132,10 @@ export async function onRequest({ env }) {
           distance: Math.round(distance),
           direction: approaching
             ? "APPROACHING"
-            : "DEPARTING",
-          lastContact: a[4]
+            : "DEPARTING"
         };
       })
-      .filter(a => a.distance <= RADIUS);
+      .filter(a => a.distance <= RADIUS_KM);
 
     const arrivals = aircraft
       .filter(a => a.direction === "APPROACHING")
@@ -218,7 +155,7 @@ export async function onRequest({ env }) {
     }, {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=30"
+        "Cache-Control": "public, max-age=60"
       }
     });
 
@@ -230,5 +167,4 @@ export async function onRequest({ env }) {
     }, { status: 502 });
   }
 }
-
 
