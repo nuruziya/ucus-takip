@@ -1,174 +1,200 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Nuru Ziya Suites | IST Flight Display</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:#07111f;
-  color:#f4f0e7;
-  font-family:Arial,Helvetica,sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-.wrap{max-width:1500px;margin:auto;padding:32px}
-
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #8d7547;
-  padding-bottom:22px;
+body {
+  margin: 0;
+  background: #07111f;
+  color: #f4f0e7;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.brand{
-  font-size:clamp(24px,4vw,44px);
-  letter-spacing:5px;
-  color:#d8bd83;
+.wrap {
+  max-width: 1500px;
+  margin: auto;
+  padding: 32px;
 }
 
-.sub{
-  color:#aab5c4;
-  letter-spacing:3px;
-  font-size:13px;
-  margin-top:8px;
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #8d7547;
+  padding-bottom: 22px;
 }
 
-.airport{text-align:right;color:#d8bd83;font-size:24px}
-
-.clock{
-  font-size:clamp(26px,4vw,48px);
-  color:#fff;
-  margin-top:8px;
-  font-variant-numeric:tabular-nums;
+.brand {
+  font-size: clamp(24px, 4vw, 44px);
+  letter-spacing: 5px;
+  color: #d8bd83;
 }
 
-.intro{text-align:center;margin:34px 0 24px}
-
-.intro h1{
-  font-size:clamp(22px,3vw,36px);
-  font-weight:400;
-  letter-spacing:4px;
-  margin:0;
+.sub {
+  color: #aab5c4;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-top: 8px;
 }
 
-.intro p{color:#aab5c4;letter-spacing:2px}
-
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:22px;
+.airport {
+  text-align: right;
+  color: #d8bd83;
+  font-size: 24px;
 }
 
-.panel{
-  background:#101e30;
-  border:1px solid #34445a;
-  border-top:3px solid #b89a61;
-  padding:20px;
-  min-width:0;
+.clock {
+  font-size: clamp(26px, 4vw, 48px);
+  color: #fff;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
-.panel h2{
-  font-size:19px;
-  letter-spacing:3px;
-  color:#d8bd83;
-  margin:0 0 18px;
+.intro {
+  text-align: center;
+  margin: 34px 0 24px;
 }
 
-.flight{
-  padding:16px 0;
-  border-bottom:1px solid #26364a;
+.intro h1 {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin: 0;
 }
 
-.flight:last-child{border-bottom:0}
-
-.flight-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:15px;
+.intro p {
+  color: #aab5c4;
+  letter-spacing: 2px;
+  font-size: 12px;
 }
 
-.callsign{font-size:18px;font-weight:bold;color:#fff}
-
-.airline{font-size:11px;color:#aab5c4;margin-top:5px}
-
-.status{
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  padding:7px 10px;
-  border-radius:3px;
-  white-space:nowrap;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
 }
 
-.ontime{background:#153c30;color:#8bd3ad}
-.delayed{background:#48251f;color:#ffad91}
-.unknown{background:#343b48;color:#d1d8e2}
-
-.times{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  background:#0b1727;
-  padding:14px;
-  border-radius:4px;
+.panel {
+  background: #101e30;
+  border: 1px solid #34445a;
+  border-top: 3px solid #b89a61;
+  padding: 20px;
+  min-width: 0;
 }
 
-.label{
-  color:#91a0b2;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-bottom:7px;
+.panel h2 {
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #d8bd83;
+  margin: 0 0 18px;
 }
 
-.time{
-  font-size:clamp(21px,3vw,29px);
-  color:#d8bd83;
-  font-weight:bold;
-  font-variant-numeric:tabular-nums;
+.flight {
+  padding: 16px 0;
+  border-bottom: 1px solid #26364a;
 }
 
-.empty{
-  padding:34px 4px;
-  color:#9aa9ba;
-  text-align:center;
+.flight:last-child {
+  border-bottom: 0;
 }
 
-.footer{
-  text-align:center;
-  color:#8f9bad;
-  font-size:11px;
-  letter-spacing:1px;
-  margin-top:26px;
-  line-height:1.8;
+.flight-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
-.connection{
-  color:#8bd3ad;
-  font-size:12px;
-  margin-top:14px;
-  text-align:center;
+.callsign {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
 }
 
-@media(max-width:700px){
-  .wrap{padding:18px}
-  .grid{grid-template-columns:1fr}
-  .top{gap:12px}
-  .brand{letter-spacing:2px}
-  .panel{padding:14px}
+.distance {
+  color: #d8bd83;
+  font-size: 12px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #0b1727;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.detail-label {
+  font-size: 10px;
+  color: #91a0b2;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.empty {
+  padding: 34px 4px;
+  color: #9aa9ba;
+  text-align: center;
+}
+
+.status {
+  color: #8bd3ad;
+  font-size: 12px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.foot {
+  text-align: center;
+  color: #8f9bad;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 26px;
+  line-height: 1.8;
+}
+
+@media(max-width:700px) {
+  .wrap {
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top {
+    gap: 12px;
+  }
+
+  .brand {
+    letter-spacing: 2px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <main class="wrap">
 
 <header class="top">
@@ -184,246 +210,160 @@ body{
 </header>
 
 <section class="intro">
-  <h1>LIVE FLIGHT INFORMATION</h1>
-  <p>ISTANBUL AIRPORT · ARRIVALS & DEPARTURES</p>
+  <h1>LIVE AIR TRAFFIC</h1>
+  <p>ISTANBUL AIRPORT · LIVE AIRCRAFT INFORMATION</p>
 </section>
 
 <section class="grid">
 
   <article class="panel">
-    <h2>ARRIVALS</h2>
+    <h2>APPROACHING AREA</h2>
     <div id="arrivals" class="empty">
-      Loading flights...
+      Loading aircraft...
     </div>
   </article>
 
   <article class="panel">
-    <h2>DEPARTURES</h2>
+    <h2>LEAVING AREA</h2>
     <div id="departures" class="empty">
-      Loading flights...
+      Loading aircraft...
     </div>
   </article>
 
 </section>
 
-<div class="connection" id="connection">
-  Connecting to flight information...
+<div class="status" id="status">
+  Connecting to OpenSky...
 </div>
 
-<footer class="footer">
-  FLIGHT INFORMATION PROVIDED BY AVIATIONSTACK
+<footer class="foot">
+  LIVE AIRCRAFT POSITIONS · OPENSKY NETWORK
   <br>
-  ALL TIMES DISPLAYED IN ISTANBUL LOCAL TIME
+  APPROACHING AND DEPARTING ARE ESTIMATED FROM AIRCRAFT POSITION AND HEADING.
   <br>
-  FLIGHT STATUS SUBJECT TO DATA AVAILABILITY
+  NOT AN OFFICIAL AIRPORT ARRIVALS OR DEPARTURES BOARD.
 </footer>
 
 </main>
 
 <script>
-const REFRESH_INTERVAL = 60000;
-
-const $ = id => document.getElementById(id);
+const REFRESH_INTERVAL = 120000;
 
 function safe(value) {
   return String(value ?? "—").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[c]);
 }
 
-function formatTime(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "—";
-  }
-
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone:"Europe/Istanbul",
-    hour:"2-digit",
-    minute:"2-digit",
-    hourCycle:"h23"
-  }).format(date);
-}
-
-function flightStatus(f) {
-  const delays = [
-    f.departure?.delay,
-    f.arrival?.delay
-  ];
-
-  const knownDelays = delays
-    .filter(v => v !== null && v !== undefined && v !== "")
-    .map(Number)
-    .filter(Number.isFinite);
-
-  const status = String(f.status || "").toLowerCase();
-
-  if (
-    knownDelays.some(v => v > 0) ||
-    status === "delayed"
-  ) {
-    return {
-      label:"DELAYED",
-      css:"delayed"
-    };
-  }
-
-  if (
-    knownDelays.length > 0 ||
-    ["landed","active","scheduled"].includes(status)
-  ) {
-    return {
-      label:"ON TIME",
-      css:"ontime"
-    };
-  }
-
-  return {
-    label:"STATUS UNAVAILABLE",
-    css:"unknown"
-  };
-}
-
-function row(f, type) {
-  const code =
-    f.flight?.iataNumber ||
-    f.flight?.icaoNumber ||
-    "FLIGHT";
-
-  const airline = f.airline?.name || "";
-
-  const status = flightStatus(f);
-
-  const departure =
-    f.departure?.estimatedTime ||
-    f.departure?.scheduledTime ||
-    f.departure?.actualTime;
-
-  const arrival =
-    f.arrival?.estimatedTime ||
-    f.arrival?.scheduledTime ||
-    f.arrival?.actualTime;
-
-  const departureLabel =
-    f.departure?.estimatedTime &&
-    f.departure?.scheduledTime &&
-    f.departure.estimatedTime !== f.departure.scheduledTime
-      ? "ESTIMATED DEPARTURE"
-      : "DEPARTURE";
-
-  const arrivalLabel =
-    f.arrival?.estimatedTime &&
-    f.arrival?.scheduledTime &&
-    f.arrival.estimatedTime !== f.arrival.scheduledTime
-      ? "ESTIMATED ARRIVAL"
-      : "ARRIVAL";
-
+function flightRow(a) {
   return `
     <div class="flight">
 
       <div class="flight-top">
-        <div>
-          <div class="callsign">${safe(code)}</div>
-          <div class="airline">${safe(airline)}</div>
-        </div>
+        <span class="callsign">
+          ${safe(a.callsign)}
+        </span>
 
-        <span class="status ${status.css}">
-          ${status.label}
+        <span class="distance">
+          ${safe(a.distance)} KM
         </span>
       </div>
 
-      <div class="times">
+      <div class="details">
+
         <div>
-          <div class="label">${departureLabel}</div>
-          <div class="time">${formatTime(departure)}</div>
+          <div class="detail-label">ALTITUDE</div>
+          <div class="detail-value">
+            ${a.altitude == null ? "—" : safe(a.altitude) + " FT"}
+          </div>
         </div>
 
         <div>
-          <div class="label">${arrivalLabel}</div>
-          <div class="time">${formatTime(arrival)}</div>
+          <div class="detail-label">SPEED</div>
+          <div class="detail-value">
+            ${a.speed == null ? "—" : safe(a.speed) + " KT"}
+          </div>
         </div>
+
+        <div>
+          <div class="detail-label">TRACK</div>
+          <div class="detail-value">
+            ${a.track == null ? "—" : safe(a.track) + "°"}
+          </div>
+        </div>
+
       </div>
-
     </div>
   `;
 }
 
-function render(list, element, type) {
-  if (!Array.isArray(list) || list.length === 0) {
-    element.innerHTML =
-      '<div class="empty">No flight information available.</div>';
-    return;
-  }
-
-  element.innerHTML = list
-    .filter(f => f.flight?.iataNumber || f.flight?.icaoNumber)
-    .map(f => row(f, type))
-    .join("");
-
-  if (!element.innerHTML) {
-    element.innerHTML =
-      '<div class="empty">No flight information available.</div>';
-  }
-}
-
 async function loadFlights() {
-  $("connection").textContent =
-    "Updating flight information...";
+  const status = document.getElementById("status");
 
   try {
     const response = await fetch("/api/aircraft", {
-      cache:"no-store",
-      signal:AbortSignal.timeout(20000)
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000)
     });
 
-    const result = await response.json();
+    const data = await response.json();
 
-    if (!response.ok || result.error) {
-      throw new Error(result.error || "API error");
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.message || data.error || "API error"
+      );
     }
 
-    render(result.arrivals, $("arrivals"), "arrival");
-    render(result.departures, $("departures"), "departure");
+    const arrivals = data.arrivals || [];
+    const departures = data.departures || [];
 
-    $("connection").textContent =
-      "Last updated: " +
-      new Date().toLocaleTimeString("en-GB", {
-        timeZone:"Europe/Istanbul"
+    document.getElementById("arrivals").innerHTML =
+      arrivals.length
+        ? arrivals.slice(0, 12).map(flightRow).join("")
+        : '<div class="empty">No approaching aircraft detected.</div>';
+
+    document.getElementById("departures").innerHTML =
+      departures.length
+        ? departures.slice(0, 12).map(flightRow).join("")
+        : '<div class="empty">No departing aircraft detected.</div>';
+
+    status.textContent =
+      "OpenSky live data · Updated " +
+      new Date(data.updated).toLocaleTimeString("en-GB", {
+        timeZone: "Europe/Istanbul"
       }) +
-      " · Refresh: 60 seconds";
+      " · " + data.total + " aircraft detected";
 
   } catch (error) {
-    $("connection").textContent =
-      "Flight information temporarily unavailable. Retrying...";
+    status.textContent =
+      "Live flight information unavailable. Retrying...";
 
     console.error(error);
   }
 }
 
-function clock() {
-  $("clock").textContent =
+function updateClock() {
+  document.getElementById("clock").textContent =
     new Intl.DateTimeFormat("en-GB", {
-      timeZone:"Europe/Istanbul",
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit"
+      timeZone: "Europe/Istanbul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
     }).format(new Date());
 }
 
-clock();
-setInterval(clock, 1000);
-
+updateClock();
 loadFlights();
+
+setInterval(updateClock, 1000);
 setInterval(loadFlights, REFRESH_INTERVAL);
 </script>
 
 </body>
 </html>
+
 
