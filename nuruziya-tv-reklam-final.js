@@ -9,7 +9,7 @@
   var slides = HOTEL.map(function (src) { return { src: src, name: '', detail: '', credit: '', license: '' }; }).concat(TOUR);
   var SLIDE_MS = 5000;
   var demo = /(?:^|[?&])reklamtest=1(?:&|$)/.test(window.location.search);
-  var FLIGHT_MS = demo ? 10000 : 300000;
+  var FLIGHT_MS = demo ? 10000 : 120000;
   var root, layers, brand, caption, sub, credits, source, license, separator;
   var active = 1, timer = 0, warmTimer = 0, token = 0, pending = null;
 
