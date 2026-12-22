@@ -82,4 +82,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){$('full').textContent='Use TV full screen';}};
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';update();});
 window.addEventListener('resize',update); tickClock();show('arr');refresh();setInterval(refresh,120000);setInterval(()=>{tickClock();if(--count<=0)advance();else update();},1000);
-</script></body></html>
+</script>
+<script src="nuruziya-tv-reklam-final.js" defer></script>
+</body>
+</html>
